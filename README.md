@@ -1,16 +1,40 @@
-# React + Vite
+# Ervas do Sol
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site em React e Vite, sem servidor nem base de dados. Publicado na Vercel.
 
-Currently, two official plugins are available:
+## Correr em local
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Requer Node.js 20.19 ou superior.
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Abrir http://localhost:5173/. O sistema de design está em http://localhost:5173/sistema e em `docs/DESIGN_SYSTEM.md`.
 
-## Expanding the ESLint configuration
+## Publicar
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Fazer push da branch `editorial-v1`. A Vercel cria um endereço de pré-visualização.
+2. Ver o site nesse endereço, no telemóvel e no computador.
+3. Juntar `editorial-v1` a `main`. A Vercel publica `main`.
+
+Para voltar atrás: na Vercel, abrir o projeto e usar Instant Rollback, ou reverter o merge no GitHub.
+
+## Mudar conteúdos
+
+Tudo em `src/jardim/content/`:
+
+| Ficheiro | O que tem |
+| --- | --- |
+| `site.js` | Lema, Instagram, WhatsApp, navegação |
+| `photos.js` | Todas as fotografias, a galeria e o que falta em cada lugar |
+| `collections.js` | Coleções e produtos |
+| `journal.js` | Diário do jardim |
+| `story.js` | História da autora |
+
+**Fotografias:** guardar em `public/jardim/` e, em `photos.js`, trocar `photo(...)` por `own('jardim/nome.jpg', 'descrição')`.
+
+**WhatsApp:** em `site.js`. Com `enabled: false`, aparece como "Em breve".
+
+**Endereços antigos:** a lista de redirecionamentos está em `src/jardim/index.jsx`.
