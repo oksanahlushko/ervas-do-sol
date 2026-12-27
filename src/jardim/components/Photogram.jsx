@@ -254,6 +254,21 @@ const scenes = {
     out.push({ line: `M${n(tx - m * 0.045)} ${n(ty - 8)}h${n(m * 0.09)}M${n(tx - m * 0.045)} ${n(ty + 3)}h${n(m * 0.09)}M${n(tx - m * 0.045)} ${n(ty + 14)}h${n(m * 0.09)}M${n(tx)} ${n(ty + 4)}q${n(m * 0.16)} ${n(-m * 0.1)} ${n(m * 0.15)} ${n(m * 0.02)}t${n(-m * 0.15)} ${n(-m * 0.02)}q${n(m * 0.1)} ${n(m * 0.08)} ${n(m * 0.12)} ${n(m * 0.17)}`, lw: m * 0.009, o: 1 });
     return out;
   },
+  hanging: (r, W, H) => {
+    const out = [{ line: `M0 ${n(H * 0.1)}Q${n(W * 0.5)} ${n(H * 0.17)} ${W} ${n(H * 0.09)}`, lw: 7, o: 0.9 }];
+    const count = Math.round(W / 290);
+    for (let i = 0; i < count; i++) {
+      const x = (W * (i + 0.5)) / count;
+      const back = i % 2 === 1;
+      const top = H * (back ? 0.13 : 0.15);
+      const knot = top + H * 0.09;
+      for (let k = 0; k < 7; k++) {
+        out.push({ ...lavenderStem(r, x, knot, 90 + (k - 3) * 6.5, H * (back ? 0.56 : 0.68) * (0.9 + r() * 0.14), (k - 3) * 1.2), back });
+      }
+      out.push({ line: `M${n(x)} ${n(top)}V${n(knot)}M${n(x - 20)} ${n(knot + 6)}h40M${n(x - 20)} ${n(knot + 16)}h40`, lw: 5, o: 1, back });
+    }
+    return out;
+  },
   sachet: (r, W, H) => {
     const one = (cx, base, w, h, back) => {
       const neck = base - h * 0.7;

@@ -7,7 +7,9 @@ import { site } from './content/site.js';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
+import { articles } from './content/articles.js';
 import About from './pages/About.jsx';
+import Article from './pages/Article.jsx';
 import Collection from './pages/Collection.jsx';
 import Diary from './pages/Diary.jsx';
 import Home from './pages/Home.jsx';
@@ -38,6 +40,7 @@ export default function Jardim() {
         <Routes>
           <Route index element={<Home />} />
           <Route path="diario" element={<Diary />} />
+          {articles.map((a) => <Route key={a.slug} path={`diario/${a.slug}`} element={<Article article={a} />} />)}
           {collections.map((c) => <Route key={c.slug} path={c.slug} element={<Collection slug={c.slug} />} />)}
           <Route path="sobre-mim" element={<About />} />
           <Route path="contactos" element={<Contact as="h1" />} />
