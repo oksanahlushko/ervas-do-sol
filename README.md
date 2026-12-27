@@ -32,9 +32,10 @@ Tudo em `src/jardim/content/`:
 | `collections.js` | Coleções e produtos |
 | `journal.js` | Diário do jardim |
 | `story.js` | História da autora |
+| `seo.js` | Título e descrição de cada página no Google |
 
 **Fotografias:** guardar em `public/jardim/` e, em `photos.js`, trocar `photo(...)` por `own('jardim/nome.jpg', 'descrição')`.
 
 **WhatsApp:** em `site.js`. Com `enabled: false`, aparece como "Em breve".
 
-**Endereços antigos:** a lista de redirecionamentos está em `src/jardim/index.jsx`.
+**Endereços antigos:** a lista de redirecionamentos está em `vercel.json`.

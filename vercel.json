@@ -1,3 +1,10 @@
 {
+  "redirects": [
+    { "source": "/mapa", "destination": "/", "permanent": true },
+    { "source": "/sobre", "destination": "/sobre-mim", "permanent": true },
+    { "source": "/farm/ervas-do-sol", "destination": "/sobre-mim", "permanent": true },
+    { "source": "/quintas/ervas-do-sol", "destination": "/sobre-mim", "permanent": true },
+    { "source": "/quintas/ervas-do-sol/produtos/cha-de-lavanda", "destination": "/sabores", "permanent": true }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

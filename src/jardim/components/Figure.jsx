@@ -9,7 +9,7 @@ export default function Figure({ id, ratio = [4, 5], className = '', eager = fal
     <figure className={`j-figure ${className}`}>
       <div className="j-frame" style={{ aspectRatio: `${ratio[0]} / ${ratio[1]}` }}>
         {p.src ? (
-          <img src={p.src} alt={p.alt} style={{ objectPosition: p.focus }} loading={eager ? 'eager' : 'lazy'} />
+          <img src={p.src} alt={p.alt} style={{ objectPosition: p.focus }} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} />
         ) : (
           <Photogram {...p.print} ratio={ratio} />
         )}
