@@ -11,6 +11,12 @@ export const seo = {
     title: 'O Jardim: diário de um jardim em Leiria | Ervas do Sol',
     description: 'O diário do jardim: a lavanda, o tomilho em flor, as abelhas, a colheita à mão e a secagem debaixo das pereiras.',
   },
+  '/diario/como-colher-e-secar-lavanda': {
+    title: 'Como colher e secar lavanda, passo a passo | Ervas do Sol',
+    description: 'Quando colher lavanda, como cortar, pendurar e quanto tempo demora a secar. O que fazemos num jardim em Leiria, debaixo das pereiras.',
+    image: '/jardim/partilha-secar-lavanda.jpg',
+    published: '2026-12-27',
+  },
   '/aromas': {
     title: 'Lavanda, ramos secos e ervas aromáticas | Ervas do Sol',
     description: 'Aromas do Jardim: lavanda, ramos secos, saquinhos de lavanda e ervas aromáticas de um pequeno jardim em Leiria. Em breve.',

@@ -31,6 +31,7 @@ Tudo em `src/jardim/content/`:
 | `photos.js` | Todas as fotografias, a galeria e o que falta em cada lugar |
 | `collections.js` | Coleções e produtos |
 | `journal.js` | Diário do jardim |
+| `articles.js` | Artigos do diário, cada um com a sua página |
 | `story.js` | História da autora |
 | `seo.js` | Título e descrição de cada página no Google |
 

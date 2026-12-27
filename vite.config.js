@@ -19,20 +19,26 @@ const organization = {
 }
 
 function head(route) {
-  const { title, description } = seo[route]
+  const { title, description, image = '/partilha.jpg', published } = seo[route]
   const url = siteUrl + route
   return [
     `<meta name="description" content="${esc(description)}" />`,
     '<meta name="robots" content="index, follow" />',
     `<link rel="canonical" href="${url}" />`,
-    '<meta property="og:type" content="website" />',
+    `<meta property="og:type" content="${published ? 'article' : 'website'}" />`,
     '<meta property="og:locale" content="pt_PT" />',
     '<meta property="og:site_name" content="Ervas do Sol" />',
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${siteUrl}/partilha.jpg" />`,
+    `<meta property="og:image" content="${siteUrl}${image}" />`,
     '<meta name="twitter:card" content="summary_large_image" />',
+    ...(published ? [`<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title.split(' | ')[0], description,
+      image: siteUrl + image, datePublished: published, inLanguage: 'pt-PT', mainEntityOfPage: url,
+      author: { '@type': 'Organization', name: 'Ervas do Sol', url: `${siteUrl}/` },
+      publisher: { '@type': 'Organization', name: 'Ervas do Sol', url: `${siteUrl}/` },
+    })}</script>`] : []),
     ...(route === '/' ? [`<script type="application/ld+json">${JSON.stringify(organization)}</script>`] : []),
   ].join('\n    ')
 }

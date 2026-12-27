@@ -1,11 +1,9 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { formatDate } from '../content/dates.js';
 import { journal, journalTypes } from '../content/journal.js';
 import { site } from '../content/site.js';
 import Figure from './Figure.jsx';
-
-const formatDate = (iso) =>
-  new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' })
-    .format(new Date(`${iso}T12:00:00`));
 
 const visibleEntries = () =>
   journal
@@ -21,8 +19,9 @@ export function JournalEntry({ entry, ratio = [3, 4] }) {
         {entry.date && <time dateTime={entry.date}>{formatDate(entry.date)}</time>}
         {entry.draft && <span>Modelo por preencher</span>}
       </p>
-      <h3>{entry.title}</h3>
+      <h3>{entry.article ? <Link to={`/diario/${entry.article}`}>{entry.title}</Link> : entry.title}</h3>
       <p>{entry.text}</p>
+      {entry.article && <Link className="j-more" to={`/diario/${entry.article}`} aria-label={`Ler o artigo: ${entry.title}`}>Ler o artigo</Link>}
     </article>
   );
 }

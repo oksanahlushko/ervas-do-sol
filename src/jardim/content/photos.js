@@ -42,9 +42,10 @@ export const photos = {
   tomilho: own('jardim/tomilho-flor.jpg', 'Hastes de tomilho com pequenas flores lilases', '50% 75%'),
   hortensia: own('jardim/hortensia.jpg', 'Hortênsia cor-de-rosa entre folhas verdes', '50% 60%'),
   botao: own('jardim/lavanda-botao.jpg', 'Lavanda ainda em botão junto a árvores verdes', '40% 60%'),
+  doisCortes: own('jardim/lavanda-hastes.jpg', 'Hastes de lavanda a abrir, num canteiro do jardim', '50% 40%'),
+  artigoSecar: photo('lavanda pendurada a secar debaixo das pereiras', 'hanging', 'lavender', 4),
   abelhas: own('beemain.jpg', 'Abelha pousada numa espiga de lavanda', '60% 45%'),
   colher: own('quintabee.jpg', 'Cesto de vime cheio de lavanda acabada de colher', '50% 62%'),
-  preparar: photo('lavanda a secar debaixo das pereiras', 'rosemary', 'olive', 17),
 
   galeria1: own('jardim/lavanda-caminho.jpg', 'Lavanda à beira de um caminho de terra', '60% 50%'),
   galeria2: own('jardim/lavanda-sombra.jpg', 'Pé de lavanda à sombra, com erva alta atrás', '50% 45%'),
