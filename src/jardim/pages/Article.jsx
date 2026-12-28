@@ -1,15 +1,17 @@
 import { Link } from 'react-router-dom';
 import { formatDate } from '../content/dates.js';
+import { useContent } from '../i18n.js';
 import Figure from '../components/Figure.jsx';
 
 export default function Article({ article: a }) {
+  const { lang, path, ui } = useContent();
   return (
     <article className="j-article">
       <header className="j-opening">
         <div>
           <h1>{a.title}</h1>
           <p>{a.lead}</p>
-          <p className="j-date"><time dateTime={a.date}>{formatDate(a.date)}</time></p>
+          <p className="j-date"><time dateTime={a.date}>{formatDate(a.date, lang)}</time></p>
         </div>
         <Figure id={a.photo} ratio={[5, 6]} eager />
       </header>
@@ -20,7 +22,7 @@ export default function Article({ article: a }) {
         {a.sections.map((s) => (
           <section key={s.title}>
             <h2>{s.title}</h2>
-            {s.photo && <Figure id={s.photo} ratio={[3, 2]} />}
+            {s.photo && <Figure id={s.photo} ratio={[4, 5]} />}
             {s.text.map((p) => <p key={p}>{p}</p>)}
             {s.table && (
               <table>
@@ -33,7 +35,7 @@ export default function Article({ article: a }) {
             {s.after?.map((p) => <p key={p}>{p}</p>)}
           </section>
         ))}
-        <Link className="j-more" to="/diario">Voltar ao diário</Link>
+        <Link className="j-more" to={path('/diario')}>{ui.backToJournal}</Link>
       </div>
     </article>
   );

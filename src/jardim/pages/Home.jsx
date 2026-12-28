@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom';
-import { collections } from '../content/collections.js';
-import { site } from '../content/site.js';
-import { story } from '../content/story.js';
+import { useContent } from '../i18n.js';
 import CollectionCard from '../components/CollectionCard.jsx';
 import Contact from '../components/Contact.jsx';
 import Figure from '../components/Figure.jsx';
@@ -10,6 +8,7 @@ import { JournalList } from '../components/Journal.jsx';
 const ratios = [[4, 5], [1, 1], [3, 4]];
 
 export default function Home() {
+  const { collections, path, site, story, ui } = useContent();
   return (
     <>
       <section className="j-hero">
@@ -17,12 +16,12 @@ export default function Home() {
         <div className="j-hero-text">
           <h1>{site.slogan}</h1>
           <p>{site.intro}</p>
-          <Link className="j-more" to="/diario">Entrar no jardim</Link>
+          <Link className="j-more" to={path('/diario')}>{ui.enter}</Link>
         </div>
       </section>
 
       <section className="j-collections" aria-labelledby="colecoes">
-        <h2 id="colecoes">Três coleções, um só jardim</h2>
+        <h2 id="colecoes">{ui.collections}</h2>
         <div className="j-cards">
           {collections.map((c, i) => <CollectionCard key={c.slug} collection={c} ratio={ratios[i]} />)}
         </div>
@@ -33,14 +32,14 @@ export default function Home() {
         <div>
           <h2 id="historia">{story.title}</h2>
           {story.teaser.map((p) => <p key={p}>{p}</p>)}
-          <Link className="j-more" to="/sobre-mim">Ler a história</Link>
+          <Link className="j-more" to={path('/sobre-mim')}>{ui.readStory}</Link>
         </div>
       </section>
 
       <section className="j-journal" aria-labelledby="titulo-diario">
         <div className="j-row-head">
-          <h2 id="titulo-diario">Diário do jardim</h2>
-          <Link className="j-more" to="/diario">Ver todo o diário</Link>
+          <h2 id="titulo-diario">{ui.journal}</h2>
+          <Link className="j-more" to={path('/diario')}>{ui.allJournal}</Link>
         </div>
         <JournalList limit={3} />
       </section>

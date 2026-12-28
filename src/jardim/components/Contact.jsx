@@ -1,26 +1,28 @@
-import { site, whatsappLink } from '../content/site.js';
+import { whatsappLink } from '../content/site.js';
+import { useContent } from '../i18n.js';
 
 export default function Contact({ as: Title = 'h2' }) {
-  const whatsapp = whatsappLink();
+  const { site, ui } = useContent();
+  const whatsapp = whatsappLink(site.whatsapp);
   return (
     <section className="j-contact" aria-labelledby="titulo-contactos">
-      <Title id="titulo-contactos">Contactos</Title>
+      <Title id="titulo-contactos">{ui.contact}</Title>
       <dl>
         <div>
           <dt>Instagram</dt>
           <dd><a href={site.instagram.url} target="_blank" rel="noreferrer">{site.instagram.handle}</a></dd>
-          <dd>Para acompanhar o jardim e enviar uma mensagem.</dd>
+          <dd>{ui.contactInstagram}</dd>
         </div>
         <div>
           <dt>WhatsApp</dt>
           {whatsapp ? (
-            <><dd><a href={whatsapp} target="_blank" rel="noreferrer">{site.whatsapp.display}</a></dd><dd>Para perguntas sobre o jardim e o que está a ser preparado.</dd></>
+            <><dd><a href={whatsapp} target="_blank" rel="noreferrer">{site.whatsapp.display}</a></dd><dd>{ui.contactWhatsapp}</dd></>
           ) : (
-            <><dd className="j-off">Em breve</dd><dd>As encomendas por WhatsApp ainda não estão abertas.</dd></>
+            <><dd className="j-off">{ui.whatsappOff[0]}</dd><dd>{ui.whatsappOff[1]}</dd></>
           )}
         </div>
         <div>
-          <dt>Jardim</dt>
+          <dt>{ui.contactPlace}</dt>
           <dd>{site.place}</dd>
         </div>
       </dl>
