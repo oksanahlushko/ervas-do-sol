@@ -1,6 +1,7 @@
 // O site completo: páginas, títulos e descrições, em português e em inglês (/en).
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { pages } from './content/pages.js';
 import { siteUrl } from './content/seo.js';
 import { ContentContext, contentFor } from './i18n.js';
@@ -56,6 +57,7 @@ export default function Jardim() {
           </Routes>
         </main>
         <Footer />
+        <Analytics />
       </div>
     </ContentContext.Provider>
   );
