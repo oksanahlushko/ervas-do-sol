@@ -33,10 +33,14 @@ Tudo em `src/jardim/content/`:
 | `journal.js` | Diário do jardim |
 | `articles.js` | Artigos do diário, cada um com a sua página |
 | `story.js` | História da autora |
+| `en.js` | Versão inglesa: textos, endereços e SEO em inglês |
+| `ui.js` | Botões e pequenas frases, nas duas línguas |
 | `seo.js` | Título e descrição de cada página no Google |
 
 **Fotografias:** guardar em `public/jardim/` e, em `photos.js`, trocar `photo(...)` por `own('jardim/nome.jpg', 'descrição')`.
 
 **WhatsApp:** em `site.js`. Com `enabled: false`, aparece como "Em breve".
+
+**Inglês:** a versão inglesa está em `/en`. Um texto novo em português precisa da tradução em `en.js`, com a mesma chave. Uma entrada do diário ou um artigo sem tradução não aparece em inglês.
 
 **Endereços antigos:** a lista de redirecionamentos está em `vercel.json`.

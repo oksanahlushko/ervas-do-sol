@@ -43,7 +43,7 @@ export const photos = {
   hortensia: own('jardim/hortensia.jpg', 'Hortênsia cor-de-rosa entre folhas verdes', '50% 60%'),
   botao: own('jardim/lavanda-botao.jpg', 'Lavanda ainda em botão junto a árvores verdes', '40% 60%'),
   doisCortes: own('jardim/lavanda-hastes.jpg', 'Hastes de lavanda a abrir, num canteiro do jardim', '50% 40%'),
-  artigoSecar: photo('lavanda pendurada a secar debaixo das pereiras', 'hanging', 'lavender', 4),
+  artigoSecar: own('jardim/lavanda-pereira.jpg', 'Molhos de lavanda pendurados num ramo de pereira, com as flores para baixo', '50% 100%'),
   abelhas: own('beemain.jpg', 'Abelha pousada numa espiga de lavanda', '60% 45%'),
   colher: own('quintabee.jpg', 'Cesto de vime cheio de lavanda acabada de colher', '50% 62%'),
 
