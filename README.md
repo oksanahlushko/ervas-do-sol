@@ -43,4 +43,6 @@ Tudo em `src/jardim/content/`:
 
 **Inglês:** a versão inglesa está em `/en`. Um texto novo em português precisa da tradução em `en.js`, com a mesma chave. Uma entrada do diário ou um artigo sem tradução não aparece em inglês.
 
+**Estatísticas:** Vercel Web Analytics, ligado em `src/main.jsx`. Os números estão na Vercel, no separador Analytics.
+
 **Endereços antigos:** a lista de redirecionamentos está em `vercel.json`.
