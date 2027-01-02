@@ -12,6 +12,7 @@ export default function Footer() {
         {site.preview && <li><Link to="/sistema">Sistema de design</Link></li>}
       </ul>
       <p>{site.place}</p>
+      <p className="j-foot-note">{ui.privacy}</p>
     </footer>
   );
 }

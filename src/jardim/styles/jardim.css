@@ -192,6 +192,7 @@ body { margin: 0; }
   .j-foot ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; }
   .j-foot li a { display: block; line-height: 32px; }
   .j-foot li a:hover { color: var(--lavender); }
+  .j-foot-note { grid-column: 1 / -1; color: var(--grey); font-size: 13px; }
   .j-lost { padding: var(--section) var(--gutter) 0; }
   .j-lost p { margin: 24px 0 16px; }
 
